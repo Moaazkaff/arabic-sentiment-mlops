@@ -1,0 +1,15 @@
+{
+  "base_model": "aubmindlab/bert-base-arabertv02",
+  "max_len": 128,
+  "label2id": {
+    "negative": 0,
+    "positive": 1
+  },
+  "id2label": {
+    "0": "negative",
+    "1": "positive"
+  },
+  "test_accuracy": 0.9543,
+  "test_macro_f1": 0.9543,
+  "note": "Texts must be cleaned with arabert.preprocess.ArabertPreprocessor(model_name=base_model) before tokenizing."
+}

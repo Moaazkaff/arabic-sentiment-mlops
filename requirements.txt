@@ -1,0 +1,9 @@
+transformers
+datasets
+accelerate
+scikit-learn
+matplotlib
+seaborn
+pandas
+arabert
+jupyter
