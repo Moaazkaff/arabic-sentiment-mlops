@@ -1,0 +1,11 @@
+venv/
+**/__pycache__/
+.git/
+.gitignore
+notebooks/
+*.pt
+*.safetensors
+*.zip
+*.pptx
+*.ipynb
+README.md
