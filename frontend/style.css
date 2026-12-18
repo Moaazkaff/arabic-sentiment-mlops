@@ -1,0 +1,78 @@
+:root {
+  --teal: #0e7c86;
+  --dark: #0b3c49;
+  --green: #2e8b63;
+  --red: #c8553d;
+  --amber: #e0a030;
+  --soft: #eef3f4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--soft);
+  color: #1b2a32;
+  font-family: "Segoe UI", Calibri, Arial, sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 640px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 6px 24px rgba(11, 60, 73, 0.12);
+}
+
+h1 { margin: 0 0 8px; color: var(--dark); font-size: 1.6rem; }
+.subtitle { margin: 0 0 24px; color: #4a5b63; }
+label { display: block; margin-bottom: 6px; font-weight: 600; }
+
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c5d3d6;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+  resize: vertical;
+}
+textarea:focus { outline: 2px solid var(--teal); border-color: transparent; }
+
+.row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.muted { color: #5c6d75; font-size: 0.9rem; }
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+#submit { padding: 10px 24px; background: var(--teal); color: #fff; font-weight: 600; }
+#submit:hover { background: var(--dark); }
+#submit:disabled { opacity: 0.6; cursor: wait; }
+
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
+.chip { padding: 6px 14px; background: var(--soft); color: var(--dark); font-size: 0.9rem; }
+.chip:hover { background: #dbe7e9; }
+
+.error { color: var(--red); font-weight: 600; }
+
+#result { margin-top: 20px; padding: 20px; background: var(--soft); border-radius: 12px; }
+.verdict { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.badge { padding: 6px 16px; border-radius: 999px; color: #fff; font-weight: 700; text-transform: capitalize; }
+.badge.positive { background: var(--green); }
+.badge.negative { background: var(--red); }
+
+.bar { height: 12px; background: #d5dee0; border-radius: 999px; overflow: hidden; }
+#bar-fill { height: 100%; width: 0; background: var(--teal); transition: width 0.4s ease; }
+.hint { margin: 12px 0 0; color: #8a5a00; background: #fdf1d6; padding: 8px 12px; border-radius: 8px; }
+
+[hidden] { display: none !important; }

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arabic Hotel Review Sentiment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Arabic Hotel Review Sentiment</h1>
+    <p class="subtitle">Paste an Arabic hotel review and the model tells you whether the guest was happy or unhappy.</p>
+
+    <form id="form">
+      <label for="review">Review</label>
+      <textarea id="review" dir="rtl" lang="ar" rows="5" maxlength="2000"
+                placeholder="اكتب تقييم الفندق هنا..." required></textarea>
+      <div class="row">
+        <span id="counter" class="muted">0 / 2000</span>
+        <button id="submit" type="submit">Analyze</button>
+      </div>
+    </form>
+
+    <div class="examples">
+      <span class="muted">Try an example:</span>
+      <button type="button" class="chip" data-text="الفندق نظيف جدا والموظفين محترمين ومتعاونين، انصح به بشدة">Positive</button>
+      <button type="button" class="chip" data-text="تجربة سيئة جدا، الغرفة قذرة والخدمة بطيئة ولن أعود مرة أخرى">Negative</button>
+      <button type="button" class="chip" data-text="الموقع ممتاز لكن الغرفة صغيرة والضوضاء مزعجة">Mixed</button>
+    </div>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" aria-live="polite" hidden>
+      <div class="verdict">
+        <span id="label" class="badge"></span>
+        <span id="confidence" class="muted"></span>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <p id="probs" class="muted"></p>
+      <p id="hint" class="hint" hidden>The model is not very sure. The review may be mixed or unclear.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
