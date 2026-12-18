@@ -7,3 +7,6 @@ seaborn
 pandas
 arabert
 jupyter
+fastapi
+uvicorn[standard]
+torch
