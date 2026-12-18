@@ -318,6 +318,21 @@ A GPU with at least about 4 GB of memory is needed for the settings used here. K
 
 ---
 
+## Run with Docker
+
+1. Download the model folder from the Drive link above and unzip it so you have `arabic_sentiment_final/` (containing `model.safetensors`, `config.json`, and the tokenizer files).
+2. Run (replace the path with where you put the folder):
+
+```bash
+docker run --rm -p 8000:8000 \
+  -v "/path/to/arabic_sentiment_final:/models/arabic_sentiment_final:ro" \
+  YOUR_DOCKERHUB_USERNAME/arabic-sentiment:latest
+```
+
+3. Open http://127.0.0.1:8000/ for the web page, or http://127.0.0.1:8000/docs for the API.
+
+---
+
 ## Deliverables
 
 | Deliverable | Location |
