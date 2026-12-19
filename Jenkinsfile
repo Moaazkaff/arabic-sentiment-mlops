@@ -1,28 +1,31 @@
-pipeline{
+pipeline {
     agent any
 
-    environment{
-        DOCKERHUB_CREDENTIALS=credentials('dockerhub')
+    environment {
+        DOCKERHUB_CREDENTIALS = credentials('dockerhub')
     }
 
-    stages{
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
 
-        stage('Dockerhub login'){
-            steps{
+    stages {
+        stage('Dockerhub login') {
+            steps {
                 sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
             }
         }
 
-        stage('Build and Push Dockerfile'){
-            steps{
+        stage('Deploy with Ansible') {
+            steps {
                 sh 'ansible-playbook playbook.yml'
             }
         }
+    }
 
-        stage('Dockerhub logout'){
-            steps{
-                sh 'docker logout'
-            }
+    post {
+        always {
+            sh 'docker logout'
         }
     }
 }

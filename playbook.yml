@@ -1,11 +1,14 @@
 ---
 - name: Redeploy the sentiment container
   hosts: localhost
-  become: true
+  connection: local
+  gather_facts: false
 
   tasks:
     - name: Compose down
       ansible.builtin.command: docker compose down
+      args:
+        chdir: "{{ playbook_dir }}"
       ignore_errors: true
 
     - name: Remove the sentiment container
@@ -13,4 +16,6 @@
       ignore_errors: true
 
     - name: Compose up
-      ansible.builtin.command: docker compose up -d --build
+      ansible.builtin.command: docker compose up -d --pull always
+      args:
+        chdir: "{{ playbook_dir }}"
