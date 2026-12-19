@@ -1,0 +1,9 @@
+services:
+  sentiment:
+    image: moaaz65/arabic-sentiment:0.1
+    container_name: sentiment
+    ports:
+      - "8000:8000"
+    volumes:
+      - /opt/models/arabic_sentiment_final:/models/arabic_sentiment_final:ro
+    restart: unless-stopped
